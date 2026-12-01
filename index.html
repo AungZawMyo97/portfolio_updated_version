@@ -1,28 +1,49 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link
       rel="preload"
-      href="/fonts/cormorant-garamond-latin.woff2"
+      href="/fonts/inter-latin.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="/fonts/dm-sans-latin.woff2"
+      href="/fonts/poppins-700-latin.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <meta name="theme-color" content="#232634" />
+    <meta name="theme-color" content="#0B0B0D" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: light)").matches
+                ? "light"
+                : "dark";
+          document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute("content", theme === "light" ? "#FAFAFA" : "#0B0B0D");
+          }
+        } catch (error) {
+          // The default dark theme still applies.
+        }
+      })();
+    </script>
     <noscript>
       <style>
         .contact-form,
         .site-header .menu-button,
+        .site-header .theme-toggle,
         .projects-more {
           display: none;
         }
@@ -32,7 +53,7 @@
         }
         .site-header .nav-inner {
           height: auto;
-          min-height: 96px;
+          min-height: var(--header-height);
           flex-wrap: wrap;
           gap: 16px;
           padding-block: 16px;

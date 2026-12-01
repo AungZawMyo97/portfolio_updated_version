@@ -1,7 +1,7 @@
 export const site = {
   url: "https://azmnostalgic.from-mm.dev/",
-  title: "Aung Zaw Myo | .NET & Full Stack Software Engineer",
+  title: "Aung Zaw Myo | Full-Stack Software Engineer",
   description:
-    "Aung Zaw Myo is a software engineer based in Thailand, specializing in C#, .NET, REST APIs, fintech systems, and full stack web development.",
-  image: "/profile/dark-portfolio.png",
+    "Aung Zaw Myo is a full-stack software engineer in Bangkok, Thailand. He builds backend APIs and web applications with .NET, C#, SQL Server, AWS, React, and Next.js.",
+  image: "/profile/profile-2d.jpg",
 };

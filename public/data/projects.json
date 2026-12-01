@@ -2,7 +2,8 @@
   {
     "id": 1,
     "title": "Daily Balance Tracker",
-    "description": "An exchange management dashboard for recording daily transactions, tracking incoming and outgoing balances, and calculating profit.",
+    "problem": "Daily exchange records, balances, and profit are easy to lose track of when they live in separate places.",
+    "built": "A dashboard that records transactions, tracks incoming and outgoing balances, and calculates profit.",
     "techStack": [
       "Next.js",
       "PostgreSQL",
@@ -17,7 +18,8 @@
   {
     "id": 2,
     "title": "Esports Scrim Manager",
-    "description": "A management tool for PUBG esports organizers that calculates match ranking points from uploaded result screenshots.",
+    "problem": "PUBG esports organizers need to turn match result screenshots into ranking points.",
+    "built": "A management tool that accepts uploaded result screenshots and calculates match ranking points.",
     "techStack": [
       "Next.js",
       "Tailwind CSS",
@@ -33,7 +35,8 @@
   {
     "id": 3,
     "title": "Coffee Shop Template",
-    "description": "A responsive website template for a local coffee shop, with a bamboo-inspired visual identity and animated page interactions.",
+    "problem": "A local coffee shop needed a responsive site with its own visual identity.",
+    "built": "A Next.js template with a bamboo-inspired look and animated page interactions.",
     "techStack": [
       "Next.js",
       "TypeScript",
@@ -47,8 +50,9 @@
   },
   {
     "id": 4,
-    "title": "SDL Daily Inbound And Outbound Tracker",
-    "description": "A tracking system for daily in and out balances supporting both MMK and THB currencies. Includes dynamic reporting features like downloading Excel, generating tables, and calculating total profit or loss.",
+    "title": "SDL Daily Inbound and Outbound Tracker",
+    "problem": "Daily in-and-out balances in two currencies need clear records and reliable totals.",
+    "built": "A tracker for MMK and THB balances with Excel export, generated tables, and profit or loss totals.",
     "techStack": ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
     "githubLink": "https://github.com/AungZawMyo97/sdl-daily-inbound-outbound",
     "liveLink": "#",
@@ -57,7 +61,8 @@
   {
     "id": 5,
     "title": "SDL Drinking Water Factory Management",
-    "description": "A dashboard where the user can record daily drinking water sales, track expenses, and close the balance daily to determine if the day was profitable.",
+    "problem": "A small factory needs one daily record of sales, expenses, and profit.",
+    "built": "A dashboard for daily water sales, expenses, and end-of-day balance closing.",
     "techStack": [
       "Next.js",
       "TypeScript",
@@ -72,7 +77,8 @@
   {
     "id": 6,
     "title": "Next.js Weather Forecast App",
-    "description": "A learning project that integrates the OpenWeather API to display current conditions and forecasts for a selected location.",
+    "problem": "A learning project to practise API integration and location-based forecasts.",
+    "built": "A weather app that shows current conditions and a forecast for a chosen location using the OpenWeather API.",
     "techStack": ["Next.js", "TypeScript", "Tailwind CSS", "OpenWeather API"],
     "githubLink": "https://github.com/AungZawMyo97/nextjs-weather-forecast",
     "liveLink": "https://nextjs-weather-forecast-beta.vercel.app/",
@@ -81,7 +87,8 @@
   {
     "id": 7,
     "title": "My PM",
-    "description": "A personal project management application with status tracking and monthly progress charts, designed to organize individual work from review to completion.",
+    "problem": "Keeping personal work organised from review to completion needs a clear system.",
+    "built": "A project management app with status tracking and monthly progress charts.",
     "demoCredentials": {
       "username": "testuser1@mypm.com",
       "password": "Testing123!@#"

@@ -6,7 +6,9 @@ export default function Footer() {
         © <span suppressHydrationWarning>{new Date().getFullYear()}</span>{" "}
         {profile.name}
       </p>
-      <p>Built with React & TypeScript. Made with care.</p>
+      <p>
+        {profile.role} · {profile.location}
+      </p>
       <a href="#home">Back to top ↑</a>
     </footer>
   );

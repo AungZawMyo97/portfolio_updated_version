@@ -1,7 +1,8 @@
 export type Project = {
   id: number;
   title: string;
-  description: string;
+  problem: string;
+  built: string;
   techStack: string[];
   githubLink: string;
   liveLink: string;
@@ -19,11 +20,15 @@ export type Tool = {
   category?: string;
 };
 
+export type SkillGroup = {
+  title: string;
+  items: string[];
+};
+
 export type Experience = {
   id: number;
   role: string;
   company: string;
-  website: string;
   date: string;
   description: string;
   keyResponsibilities: string[];

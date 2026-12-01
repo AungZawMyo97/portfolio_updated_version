@@ -1,6 +1,7 @@
 import { type SyntheticEvent, useRef, useState } from "react";
 import { profile } from "../data/profile";
 import ArrowIcon from "./ArrowIcon";
+import SocialLinks from "./SocialLinks";
 import useScrollReveal from "../hooks/useScrollReveal";
 
 type SubmissionStatus = { kind: "success" | "error"; message: string } | null;
@@ -47,37 +48,22 @@ export default function GetInTouch() {
     <section id="contact" className="contact-section">
       <div ref={reveal} className="container section contact-grid">
         <div className="contact-copy">
-          <p className="eyebrow">06 / Let’s build something</p>
-          <h2>
-            Great work starts
-            <br />
-            <em>with a conversation.</em>
-          </h2>
+          <p className="eyebrow">Contact</p>
+          <h2>Let’s talk about your next role or project.</h2>
           <p>
-            Looking for a developer to join your team or help bring a project to
-            life? I’m open to opportunities and collaborations, including remote
-            roles.
+            I’m open to remote and onsite roles, and happy to talk about
+            projects that need a backend or full-stack developer.
           </p>
           <a className="contact-email" href={`mailto:${profile.email}`}>
             {profile.email}
             <ArrowIcon diagonal />
           </a>
+          <SocialLinks className="contact-socials" />
           <div className="contact-links">
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn <ArrowIcon diagonal />
-            </a>
-            <a href={profile.github} target="_blank" rel="noopener noreferrer">
-              GitHub <ArrowIcon diagonal />
-            </a>
-            <a href={`tel:${profile.phone}`}>+959 966-814-521</a>
+            <a href={`tel:${profile.phone}`}>+959 966 814 521</a>
           </div>
           <p className="contact-location">
-            <span aria-hidden="true">◎</span> Based in Thailand. Working across
-            borders.
+            <span aria-hidden="true">◎</span> {profile.location}
           </p>
         </div>
         <noscript>
@@ -140,7 +126,7 @@ export default function GetInTouch() {
               <p className={`form-status ${status.kind}`}>{status.message}</p>
             ) : null}
           </div>
-          <button className="button" type="submit" disabled={isSending}>
+          <button className="button button-primary" type="submit" disabled={isSending}>
             {isSending ? "Sending message…" : "Send message"}
             <ArrowIcon />
           </button>

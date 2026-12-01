@@ -9,23 +9,21 @@ import type { Project } from "../types/portfolio";
 const hasProjectLink = (link: string) => /^https?:\/\//i.test(link.trim());
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const reveal = useScrollReveal((index % 2) * 100);
+  const reveal = useScrollReveal((index % 2) * 80);
   return (
     <article ref={reveal} className="project-card">
       <div className="project-image">
         <img
           src={project.image}
-          alt={`${project.title} application screenshot`}
+          alt={`Screenshot of ${project.title}`}
           loading="lazy"
           decoding="async"
         />
-        <span className="project-number">
-          {String(index + 1).padStart(2, "0")}
-        </span>
       </div>
       <div className="project-body">
         <h3>{project.title}</h3>
-        <p>{project.description}</p>
+        <p className="project-problem">{project.problem}</p>
+        <p className="project-built">{project.built}</p>
         <TechStack items={project.techStack} />
         {project.demoCredentials ? (
           <details className="demo-credentials">
@@ -73,9 +71,9 @@ export default function Projects() {
     <section id="projects" className="projects-section">
       <div className="section container">
         <SectionHeading
-          eyebrow="03 / Selected work"
-          title="Ideas made tangible."
-          description="Independent projects exploring business workflows, useful tools, and experiences for the web."
+          eyebrow="Selected work"
+          title="Projects built for real use."
+          description="A few projects that show the problem, what I built, and the tools I used."
         />
         <div className="project-grid" id="project-list">
           {visibleProjects.map((project, index) => (
@@ -86,7 +84,7 @@ export default function Projects() {
           <div className="projects-more">
             <button
               type="button"
-              className="button"
+              className="button button-secondary"
               aria-expanded={showAll}
               aria-controls="project-list"
               onClick={() => setShowAll(!showAll)}

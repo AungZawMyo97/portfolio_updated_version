@@ -1,14 +1,13 @@
 # Aung Zaw Myo Portfolio
 
-A personal portfolio for Aung Zaw Myo, built with Vite, React, TypeScript, and Tailwind CSS. The site presents professional experience, selected projects, technical expertise, education, and contact options in a restrained editorial style.
+A personal portfolio for Aung Zaw Myo, a full-stack software engineer based in Bangkok. Built with Vite, React, TypeScript, and Tailwind CSS. The site presents selected projects, experience, skills, education, and contact options in a calm, dark-first design with a red accent.
 
 ## Highlights
 
 - Responsive single-page portfolio with smooth section navigation.
-- Dark charcoal/navy surfaces, editorial serif typography, and a portrait-led hero following `DESIGN.md`.
-- Responsive layouts, keyboard navigation, visible focus states, and reduced-motion support.
-- Four featured projects with an expandable list of all projects.
-- JSON-backed content rendered into HTML at build time for projects, tools, experience, and education.
+- Dark theme by default, a light theme that follows `prefers-color-scheme`, and a manual toggle.
+- Poppins, Inter, and JetBrains Mono hosted locally from `public/fonts/`.
+- Featured projects with problem, what I built, stack, and links.
 - Contact form integration through EmailJS, loaded only when a message is submitted.
 - Prerendered HTML with React hydration; the core portfolio is readable without JavaScript.
 - Canonical URL, Open Graph and Twitter metadata, JSON-LD profile data, sitemap, and robots.txt.
@@ -27,7 +26,7 @@ A personal portfolio for Aung Zaw Myo, built with Vite, React, TypeScript, and T
 ```text
 src/
   components/        Reusable UI sections and shared presentation components
-  data/              Shared profile and contact details
+  data/              Profile, site, and skills content
   hooks/             Accessible scroll-reveal behavior
   pages/             Route-level page composition
   types/             Shared TypeScript domain types
@@ -39,7 +38,7 @@ public/
 
 ## Content Management
 
-Portfolio content is intentionally kept in static JSON files so it can be updated without changing component logic:
+Portfolio content is kept in static JSON files so it can be updated without changing component logic:
 
 - `public/data/projects.json`
 - `public/data/tools.json`
@@ -48,11 +47,14 @@ Portfolio content is intentionally kept in static JSON files so it can be update
 
 Project screenshots should be placed in `public/projects/`, then referenced with paths such as `/projects/example.png`.
 
-The hero uses `public/profile/dark-portfolio.png`. Shared design tokens, responsive layouts, and motion preferences live in `src/index.css`; `DESIGN.md` defines the visual direction. Cormorant Garamond and DM Sans are hosted locally in `public/fonts/`, with their SIL Open Font Licenses, so rendering does not depend on a third-party font service.
-
-Toolkit tiles use the `icon` and `category` fields in `tools.json`. Icons are stored in `public/tools/` and sourced from Devicon v2.16.0; the MIT license is included as `public/tools/LICENSE.devicon`.
+The hero uses `public/profile/profile-2d.jpg`. Shared design tokens, responsive layouts, and motion preferences live in `src/index.css`; `DESIGN.md` defines the visual direction. Poppins, Inter, and JetBrains Mono are hosted locally in `public/fonts/`, with their SIL Open Font Licenses, so rendering does not depend on a third-party font service.
 
 The first four entries in `projects.json` are featured by default. Shared contact links are defined in `src/data/profile.ts`. Optional demo credentials appear in an expandable panel on a project card. Rebuild and redeploy after editing the JSON files so the initial HTML and interactive content stay in sync.
+
+## Content TODOs
+
+- TODO: Add a resume PDF and a download link in the contact section. There is no resume file in the repository yet.
+- TODO: Add ChetGPT (Gemini API, Next.js, Vercel) to the project list once a screenshot and public link are available.
 
 ## Getting Started
 
@@ -85,11 +87,12 @@ npm run preview
 Run these before committing changes:
 
 ```bash
+npm run typecheck
 npm run lint
 npm run build
 ```
 
-There is no test runner configured yet. Current validation relies on ESLint, TypeScript checks through the build command, and manual browser inspection.
+There is no test runner configured yet. Current validation relies on ESLint, TypeScript checks, and manual browser inspection.
 
 ## Configuration Notes
 
@@ -103,7 +106,7 @@ This project builds to static files in `dist/`, making it suitable for Vercel, N
 
 The production URL is `https://azmnostalgic.from-mm.dev/`. Update `src/data/site.ts` if the domain, page title, description, or social image changes. `plugins/seo.ts` uses that single configuration to generate the canonical link, search and social metadata, `WebSite` / `ProfilePage` / `Person` JSON-LD, `robots.txt`, and `sitemap.xml`. The sitemap lists only the homepage because section anchors are not separate pages.
 
-`npm run build` compiles the browser app, then `scripts/prerender.mjs` renders the same React components into `dist/index.html` through `src/entry-server.tsx`. No production Node server is required. React hydrates this HTML to enable the menu, project expansion, and contact form. With JavaScript disabled, the core content and email link remain usable.
+`npm run build` compiles the browser app, then `scripts/prerender.mjs` renders the same React components into `dist/index.html` through `src/entry-server.tsx`. No production Node server is required. React hydrates this HTML to enable the menu, project expansion, theme toggle, and contact form. With JavaScript disabled, the core content and email link remain usable.
 
 Use `npm run preview` to inspect the production HTML; `npm run dev` still uses the normal Vite development flow. View the page source or disable JavaScript to verify that the featured projects, experience, education, and contact information are present. Browser inspection should also check that hydration produces no console errors.
 

@@ -5,43 +5,42 @@ export default function About() {
   return (
     <section
       id="about"
-      className="container section about-section"
+      className="container section about-grid"
       ref={reveal}
     >
       <div>
-        <p className="eyebrow">01 / A little about me</p>
-        <h2>
-          Complex systems.
-          <br />
-          <em>Clear solutions.</em>
+        <p className="eyebrow">About</p>
+        <h2 className="about-title">
+          A backend engineer who works across the stack.
         </h2>
       </div>
       <div className="about-copy">
         <p>
-          I’m a software engineer who cares about what happens behind the
-          interface. I turn complex business requirements into reliable,
-          maintainable software.
+          I’m Aung Zaw Myo, a full-stack software engineer based in Bangkok. My
+          foundation is backend work with .NET: APIs, data flows, and systems
+          that need to be correct every day.
         </p>
         <p>
-          From financial transaction APIs to enterprise recruitment platforms,
-          my work connects thoughtful engineering with everyday needs. I bring a
-          backend foundation and ownership from the first requirement to
-          production.
+          I’ve built APIs for a mobile wallet at a bank and recruitment websites
+          on Umbraco. I also work across the frontend with React and Next.js,
+          and handle deployment on AWS and IIS.
+        </p>
+        <p>
+          I care about clear structure, useful interfaces, and code that is easy
+          to maintain.
         </p>
         <div className="about-facts">
-          <div>
-            <strong>
-              04<span>+</span>
-            </strong>
+          <div className="about-fact">
+            <strong>4+</strong>
             <span>Years of experience</span>
           </div>
-          <div>
+          <div className="about-fact">
             <strong>.NET</strong>
-            <span>My engineering foundation</span>
+            <span>Main backend stack</span>
           </div>
-          <div>
-            <strong>End to end</strong>
-            <span>From idea to deployment</span>
+          <div className="about-fact">
+            <strong>Bangkok</strong>
+            <span>Based in Thailand</span>
           </div>
         </div>
       </div>

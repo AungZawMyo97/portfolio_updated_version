@@ -1,5 +1,4 @@
 import ArrowIcon from "./ArrowIcon";
-import SocialLinks from "./SocialLinks";
 import { profile } from "../data/profile";
 
 export default function Hero() {
@@ -7,57 +6,42 @@ export default function Hero() {
     <section id="home" className="hero">
       <div className="container hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow hero-label">
-            <span /> Software engineer · Based in Thailand
-          </p>
-          <p className="hero-kicker">Hello! I’m</p>
           <h1>
-            Aung{" "}
-            <br />
-            Zaw Myo<span>.</span>
+            Aung Zaw Myo<span>.</span>
           </h1>
+          <p className="hero-role">{profile.role}</p>
+          <p className="hero-meta">
+            <span>{profile.location}</span>
+            <span className="hero-availability">
+              <span className="availability-dot" aria-hidden="true" />
+              {profile.availability}
+            </span>
+          </p>
           <p className="hero-description">
-            Thoughtful code. Dependable systems.
-            <br />
-            Backend engineering, .NET, and full stack experiences
-            <br className="desktop-break" /> built for the real world.
+            I build backend APIs and web applications with .NET, SQL Server,
+            AWS, React, and Next.js.
           </p>
           <div className="hero-actions">
-            <a className="button" href="#projects">
-              Explore my work <ArrowIcon />
+            <a className="button button-primary" href="#contact">
+              Contact me <ArrowIcon />
             </a>
-            <a className="text-link" href="#contact">
-              Let’s talk <ArrowIcon diagonal />
+            <a className="button button-secondary" href="#projects">
+              View projects
             </a>
           </div>
         </div>
         <div className="hero-visual">
-          <div className="portrait-orbit orbit-outer" aria-hidden="true" />
-          <div className="portrait-orbit orbit-inner" aria-hidden="true" />
           <div className="portrait-frame">
             <img
               className="hero-portrait"
-              src="/profile/dark-portfolio.png"
-              alt={`${profile.name} wearing a dark suit`}
-              width={360}
-              height={360}
+              src="/profile/profile-2d.jpg"
+              alt={`Illustrated portrait of ${profile.name} wearing glasses`}
+              width={1254}
+              height={1254}
               fetchPriority="high"
             />
           </div>
-          <span className="portrait-caption">The person behind the code</span>
-          <SocialLinks className="hero-socials" />
         </div>
-      </div>
-      <div className="container hero-bottom">
-        <span className="availability">
-          <span /> Open to opportunities
-        </span>
-        <p>
-          Backend first. <span>Full stack when it matters.</span>
-        </p>
-        <a href="#about" className="scroll-link">
-          A little about me <span aria-hidden="true">↓</span>
-        </a>
       </div>
     </section>
   );

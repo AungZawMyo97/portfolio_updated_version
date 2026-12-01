@@ -1,11 +1,12 @@
 import { useRef, useState } from "react";
 import ArrowIcon from "./ArrowIcon";
+import ThemeToggle from "./ThemeToggle";
 
 const NAV_ITEMS = [
-  { label: "About", target: "about" },
-  { label: "Expertise", target: "expertise" },
-  { label: "Work", target: "projects" },
+  { label: "Projects", target: "projects" },
   { label: "Experience", target: "experience" },
+  { label: "Skills", target: "skills" },
+  { label: "About", target: "about" },
   { label: "Contact", target: "contact" },
 ];
 
@@ -38,20 +39,23 @@ export default function Navbar() {
             </a>
           ))}
         </nav>
-        <a href="#contact" className="nav-contact">
-          Let’s talk <ArrowIcon diagonal />
-        </a>
-        <button
-          ref={menuButton}
-          className="menu-button"
-          type="button"
-          aria-expanded={isMenuOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-        >
-          {isMenuOpen ? "Close" : "Menu"}{" "}
-          <span aria-hidden="true">{isMenuOpen ? "−" : "+"}</span>
-        </button>
+        <div className="nav-actions">
+          <ThemeToggle />
+          <a href="#contact" className="nav-contact">
+            Contact me <ArrowIcon diagonal />
+          </a>
+          <button
+            ref={menuButton}
+            className="menu-button"
+            type="button"
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            {isMenuOpen ? "Close" : "Menu"}{" "}
+            <span aria-hidden="true">{isMenuOpen ? "−" : "+"}</span>
+          </button>
+        </div>
       </div>
       <nav
         id="mobile-navigation"

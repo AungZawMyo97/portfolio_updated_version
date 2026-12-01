@@ -14,11 +14,17 @@ node_modules
 dist
 dist-ssr
 
-# Local environment
+# Local environment and secret material
 .env
 .env.*
 !.env.example
 *.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
 
 # Test and coverage output
 coverage
